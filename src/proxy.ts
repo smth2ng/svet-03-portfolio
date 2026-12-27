@@ -4,7 +4,7 @@ export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-  if (!url || !key) return response;
+  if (process.env.BOOKING_MODE === "demo" || !url || !key) return response;
   const client = createServerClient(url, key, { cookies: {
     getAll: () => request.cookies.getAll(),
     setAll: (values) => {

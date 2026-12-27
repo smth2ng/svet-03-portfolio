@@ -1,8 +1,11 @@
 // Run only against a disposable Supabase project with the migration applied.
 import assert from "node:assert/strict";
 import { createClient } from "@supabase/supabase-js";
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL,
-  key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+const url = process.env.TEST_SUPABASE_URL,
+  key = process.env.TEST_SUPABASE_PUBLISHABLE_KEY;
+if (process.env.ALLOW_LOCAL_DB_RESET !== "yes" || !url || !["localhost","127.0.0.1","[::1]"].includes(new URL(url).hostname)) {
+  throw Error("Integration tests can clear bookings ONLY in an explicitly authorized localhost Supabase instance.");
+}
 if (
   !url ||
   !key ||
