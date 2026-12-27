@@ -1,5 +1,6 @@
 export class RequestBodyError extends Error {
-  constructor(public status: number, message: string) { super(message); }
+  readonly status: number;
+  constructor(status: number, message: string) { super(message); this.status = status; }
 }
 export async function readJsonBody(req: Request, limit = 2048): Promise<unknown> {
   const type = req.headers.get("content-type")?.split(";")[0].trim().toLowerCase();
