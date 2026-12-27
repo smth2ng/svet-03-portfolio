@@ -3,7 +3,7 @@ import { configured, database } from "@/lib/supabase";
 import { parseBooking, validateDate, isSlot, isReceipt } from "@/lib/booking";
 import { getHall } from "@/data/rooms";
 import { demoStore } from "@/lib/booking-demo";
-import { readJsonBody, RequestBodyError } from "@/lib/request-body";
+import { readJsonBody, RequestBodyError, isSameOrigin } from "@/lib/request-body";
 
 export const dynamic = "force-dynamic";
 function demoEnabled() { return process.env.BOOKING_MODE === "demo"; }
@@ -32,7 +32,7 @@ export async function GET(req: NextRequest) {
   } catch { return fail("Не удалось загрузить расписание.",503); }
 }
 export async function POST(req: NextRequest) {
-  if (req.headers.get("origin") !== req.nextUrl.origin) return fail("Недопустимый запрос.",403);
+  if (!isSameOrigin(req.headers.get("origin"),req.headers.get("host"),req.nextUrl.protocol,process.env.NEXT_PUBLIC_SITE_URL)) return fail("Недопустимый запрос.",403);
   let input;
   try { input = parseBooking(await readJsonBody(req)); }
   catch (error) {

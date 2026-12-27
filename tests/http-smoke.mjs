@@ -10,7 +10,7 @@ const port=listener.address().port;
 await new Promise(resolve=>listener.close(resolve));
 const base=`http://127.0.0.1:${port}`;
 const child=spawn(process.execPath,["node_modules/next/dist/bin/next","start","--hostname","127.0.0.1","--port",String(port)],{
-  env:{...process.env,BOOKING_MODE:"demo",NEXT_PUBLIC_SUPABASE_URL:"",NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:"",NEXT_TELEMETRY_DISABLED:"1"},
+  env:{...process.env,BOOKING_MODE:"demo",NEXT_PUBLIC_SUPABASE_URL:"",NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:"",NEXT_PUBLIC_SITE_URL:"",NEXT_TELEMETRY_DISABLED:"1"},
   stdio:["ignore","pipe","pipe"]
 });
 let output="";

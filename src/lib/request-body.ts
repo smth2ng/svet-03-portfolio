@@ -30,3 +30,14 @@ export async function readJsonBody(req: Request, limit = 2048): Promise<unknown>
     throw new RequestBodyError(400, "Некорректный JSON.");
   } finally { reader.releaseLock(); }
 }
+
+/** Проверяем браузерный Origin, не доверяя произвольному X-Forwarded-Host. */
+export function isSameOrigin(origin: string | null, host: string | null, protocol: string, canonical?: string) {
+  if (!origin || !host) return false;
+  try {
+    const source = new URL(origin);
+    if (!["http:","https:"].includes(source.protocol) || source.origin !== origin) return false;
+    if (canonical) return source.origin === new URL(canonical).origin;
+    return source.host.toLowerCase() === host.toLowerCase() && source.protocol === protocol;
+  } catch { return false; }
+}

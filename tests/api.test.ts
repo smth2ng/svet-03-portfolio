@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readJsonBody, RequestBodyError } from "../src/lib/request-body.ts";
+import { readJsonBody, RequestBodyError, isSameOrigin } from "../src/lib/request-body.ts";
 import { createDemoStore } from "../src/lib/booking-demo.ts";
 const input = { hall:"daylight", date:"2030-01-02", start:10, duration:2 };
 const now=Date.parse("2030-01-01T08:00:00Z");
@@ -27,4 +27,12 @@ test("отдельные экземпляры демохранилища и уд
   a.create(input,2200,now);
   assert.equal(b.availability(input.hall,input.date,now).length,0);
   assert.equal(a.availability(input.hall,input.date,Date.parse("2030-01-03T08:00:00Z")).length,0);
+});
+
+test("проверка Origin с портом, протоколом и каноническим адресом",()=>{
+  assert(isSameOrigin("http://127.0.0.1:3000","127.0.0.1:3000","http:"));
+  assert(!isSameOrigin("http://example.invalid","127.0.0.1:3000","http:"));
+  assert(!isSameOrigin("https://127.0.0.1:3000","127.0.0.1:3000","http:"));
+  assert(!isSameOrigin(null,"example.com","https:"));
+  assert(isSameOrigin("https://example.com","proxy.internal","http:","https://example.com"));
 });
