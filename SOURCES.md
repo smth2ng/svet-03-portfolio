@@ -1,11 +1,16 @@
-# Визуальные материалы
+# Источники визуальных материалов
 
-`public/placeholders/daylight.svg`, `blank.svg`, `form.svg` — оригинальные схематичные SVG-иллюстрации, созданные для этого проекта. Внешние изображения и фотографии реальных студий не используются. Это временные заглушки, не документальное изображение помещений. Маркировка видна на странице.
+СВЕТ / 03 — вымышленная фотостудия. Фотографии ниже — референсы концепции, они не показывают реальные помещения этого бизнеса и не подразумевают одобрение авторами проекта.
 
-При замене на фотографии фиксировать здесь автора, URL оригинала, лицензию, дату получения и необходимые условия атрибуции. Не использовать чужую студию как изображение вымышленного бизнеса.
+Все фотографии используются по [лицензии Pexels](https://www.pexels.com/license/). Файлы загружены локально в размере до 1600 пикселей по ширине 27.12.2026.
 
-Onest и IBM Plex Mono распространяются по SIL Open Font License 1.1. Установлены через пакеты Fontsource; тексты лицензий включены в соответствующие npm-пакеты. Lucide — ISC license, текст включён в пакет lucide-react.
+| Файл | Автор | Источник |
+|---|---|---|
+| daylight.jpg | Skylar Kang | [Pexels 6045336](https://www.pexels.com/photo/table-placed-near-window-in-modern-spacious-room-6045336/) |
+| daylight-detail.jpg | Skylar Kang | [Pexels 6045329](https://www.pexels.com/photo/spacious-light-studio-with-chair-6045329/) |
+| blank.jpg | Alexander Dummer | [Pexels 134469](https://www.pexels.com/photo/photo-studio-with-white-wooden-framed-wall-mirror-134469/) |
+| blank-detail.jpg | Ron Lach | [Pexels 8857043](https://www.pexels.com/photo/studio-decoration-for-photoshoot-8857043/) |
+| form.jpg | Muharrem Alper | [Pexels 15571770](https://www.pexels.com/photo/sofa-in-a-minimalist-living-room-15571770/) |
+| form-detail.jpg | nugroho indro | [Pexels 17885652](https://www.pexels.com/photo/gray-plain-wall-surface-17885652/) |
 
-## Галереи этапа 2
-
-`public/placeholders/daylight-detail.svg`, `blank-detail.svg`, `form-detail.svg` — оригинальные SVG-иллюстрации, созданные для проекта. Сохраняют палитру и мотивы соответствующих общих видов: окна DAYLIGHT, циклорама BLANK, арочная ниша FORM. Внешние фотографии не использованы: источник и права на конкретные материалы не были проверены. Все изображения временные, это явно указано рядом с галереями и в каталоге. Оборудование и интерьеры описывают концепцию вымышленной студии.
+Шрифты Onest и IBM Plex Mono — SIL Open Font License 1.1 (тексты лицензий в пакетах Fontsource). Lucide — ISC (лицензия в npm-пакете). При замене фотографии фиксируйте источник и права на использование.

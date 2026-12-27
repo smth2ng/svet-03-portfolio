@@ -18,7 +18,7 @@ export default function HallsPage() {
       <section aria-label="Каталог залов">
         <div className="room-grid">{rooms.map((hall) => <HallCard key={hall.slug} hall={hall} />)}</div>
       </section>
-      <p className="catalog-note">СВЕТ / 03 — вымышленная московская фотостудия. Изображения — временные авторские иллюстрации. Реальные услуги не оказываются; заявки только тестовые.</p>
+      <p className="catalog-note">СВЕТ / 03 — вымышленная московская фотостудия. Изображения — стоковые фотографии-референсы. Реальные услуги не оказываются; заявки только тестовые.</p>
     </div>
   );
 }

@@ -22,10 +22,10 @@ export function HallPage({ hall }: { hall: Hall }) {
               <div className="hall-gallery-image">
                 <Image src={image.src} alt={image.alt} fill priority={index === 0} sizes="(max-width: 900px) 100vw, 65vw" />
               </div>
-              <figcaption><span>0{index + 1} / {image.caption}</span><span>Авторская визуализация</span></figcaption>
+              <figcaption><span>0{index + 1} / {image.caption}</span><span>Фотореференс</span></figcaption>
             </figure>
           ))}
-          <p className="gallery-note">Временные авторские иллюстрации. Они передают концепцию зала и не являются фотографиями реальной студии.</p>
+          <p className="gallery-note">Фотографии интерьеров — референсы концепции, а не снимки одного реального зала.</p>
         </section>
         <aside className="hall-panel" aria-labelledby="hall-info-title">
           <section>
