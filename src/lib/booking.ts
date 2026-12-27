@@ -1,3 +1,5 @@
+import { getHall } from "../data/rooms.ts";
+
 export const OPEN_HOUR = 10;
 export const CLOSE_HOUR = 22;
 export const MIN_DURATION = 2;
@@ -45,7 +47,7 @@ export function validateBooking(input: { date: string; start: number; duration: 
 export function parseBooking(input: unknown, now = Date.now()): BookingInput {
   if (!input || typeof input !== "object" || Array.isArray(input)) throw new Error("Некорректная заявка.");
   const { hall, date, start, duration } = input as Record<string, unknown>;
-  if (typeof hall !== "string" || !["daylight", "blank", "form"].includes(hall) ||
+  if (typeof hall !== "string" || !getHall(hall) ||
       typeof date !== "string" || typeof start !== "number" || typeof duration !== "number") {
     throw new Error("Некорректные данные заявки.");
   }
